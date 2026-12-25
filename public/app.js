@@ -19,7 +19,12 @@ let stage = "intro";
 let timerInterval = null;
 let language = "zh-Hans";
 try {
-  const detected = navigator.language.split("-")[0];
+  const browserLocale = navigator.language.toLowerCase();
+  const detected = /^zh-(?:tw|hk|mo|hant)/.test(browserLocale)
+    ? "zh-TW"
+    : /^ca(?:-|$)/.test(browserLocale)
+      ? "ca-ES"
+      : browserLocale.split("-")[0];
   language = localStorage.getItem("quiz-locale") ?? (detected === "zh" ? "zh-Hans" : detected);
   originalDefault.checked = localStorage.getItem("quiz-show-original") === "true";
 } catch {
@@ -61,6 +66,7 @@ function setLocale(next) {
     "contribution-help": strings.contribution.help, "contribution-origin": strings.contribution.origin,
     "contribution-zh": strings.contribution.fields[0], "contribution-ja": strings.contribution.fields[1],
     "contribution-ko": strings.contribution.fields[2], "contribution-en": strings.contribution.fields[3],
+    "contribution-zh-tw": strings.contribution.fields[4], "contribution-ca-es": strings.contribution.fields[5],
     "submit-contribution": byId("submit-contribution").disabled ? strings.working : strings.contribution.send,
   };
   for (const [id, label] of Object.entries(labels)) byId(id).textContent = label;

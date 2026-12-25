@@ -29,6 +29,11 @@
   --serif: "Noto Serif SC", "Noto Serif JP", "Noto Serif KR", serif;
 }
 
+:lang(zh-TW) {
+  --sans: "Noto Sans TC", "Noto Sans SC", "Noto Sans JP", sans-serif;
+  --serif: "Noto Serif TC", "Noto Serif SC", "Noto Serif JP", serif;
+}
+
 :lang(ja) {
   --sans: "Noto Sans JP", "Noto Sans SC", "Noto Sans KR", sans-serif;
   --serif: "Noto Serif JP", "Noto Serif SC", "Noto Serif KR", serif;
@@ -44,11 +49,16 @@
   --serif: "Noto Serif JP", "Noto Serif SC", "Noto Serif KR", serif;
 }
 
-:where(body, :lang(zh-Hans), :lang(ja), :lang(ko), :lang(en)) {
+:lang(ca-ES) {
+  --sans: "Noto Sans", sans-serif;
+  --serif: "Noto Serif", serif;
+}
+
+:where(body, :lang(zh-Hans), :lang(zh-TW), :lang(ja), :lang(ko), :lang(en), :lang(ca-ES)) {
   font-family: var(--sans);
 }
 
-:is(h1, h2, .brand-title, .cell-department, .story, .verdict p, .score) :where(:lang(zh-Hans), :lang(ja), :lang(ko), :lang(en)) {
+:is(h1, h2, .brand-title, .cell-department, .story, .verdict p, .score) :where(:lang(zh-Hans), :lang(zh-TW), :lang(ja), :lang(ko), :lang(en), :lang(ca-ES)) {
   font-family: var(--serif);
 }
 

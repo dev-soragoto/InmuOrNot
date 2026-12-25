@@ -1,6 +1,6 @@
 import { calibrateQuestions } from "./questions.js";
 
-export const locales = ["zh-Hans", "ja", "ko", "en"];
+export const locales = ["zh-Hans", "zh-TW", "ja", "ko", "en", "ca-ES"];
 const bankCacheMs = 2 * 60 * 1000;
 const calibrationCacheMs = 5 * 60 * 1000;
 const caches = new WeakMap();

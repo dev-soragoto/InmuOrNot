@@ -175,7 +175,10 @@ async function feedback(body, session, env, questions) {
 }
 
 async function contribute(body, env) {
-  const fields = [body["zh-Hans"] ?? "", body.ja ?? "", body.ko ?? "", body.en ?? ""];
+  const fields = [
+    body["zh-Hans"] ?? "", body.ja ?? "", body.ko ?? "", body.en ?? "",
+    body["zh-TW"] ?? "", body["ca-ES"] ?? "",
+  ];
   if (typeof body.origin !== "string" || fields.some((field) => typeof field !== "string")) {
     return error("invalid_contribution", 400);
   }
@@ -190,8 +193,8 @@ async function contribute(body, env) {
   const digest = await crypto.subtle.digest("SHA-256", payload);
   const id = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
   await env.DB.prepare(`
-    INSERT INTO question_contributions (id, zh, ja, ko, en, origin)
-    VALUES (?, ?, ?, ?, ?, ?)
+    INSERT INTO question_contributions (id, zh, ja, ko, en, zh_tw, ca_es, origin)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT (id) DO NOTHING
   `).bind(id, ...texts, origin).run();
   return Response.json({ received: true }, { headers });

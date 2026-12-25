@@ -178,7 +178,7 @@ export function questionPrompt(question, locale) {
 }
 
 export function reviewQuestion(question, locale, answer, points) {
-  const explanation = question.explanation[locale];
+  const explanation = question.explanation[locale] ?? question.explanation.en;
   return {
     ...questionPrompt(question, locale),
     answer,
